@@ -3,13 +3,18 @@ from flask_cors import CORS
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
 from datetime import datetime
+import os
+from dotenv import load_dotenv
+
+# Charger les variables d'environnement
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
-# ========== CONFIGURATION INFLUXDB - MODIFIEZ CES VALEURS ==========
+# Configuration InfluxDB
 INFLUX_URL = "http://localhost:8086"
-INFLUX_TOKEN = "o48dBYUZEGYz6NuR3qCGybIb6omCrg4BoJuvY37tMDuw0EREez-TtVLyYlds2lHb6JPCyz0TkCkxEx2YM9JP2A=="  #
+INFLUX_TOKEN = os.getenv("INFLUX_TOKEN")  # ✅ Token depuis .env
 INFLUX_ORG = "iot-org"
 INFLUX_BUCKET = "station_meteo"
 # ====================================================================
